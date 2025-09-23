@@ -7,7 +7,7 @@ This is the implementation of the functions in arraylib.h.
 Please read the comments in arraylib.h before you start working on this file.
 */
 
-unsigned int find_all_matches(int arr[], int size, int target, int results[]){
+unsigned int find_all_matches(int arr[], int size, int target, int results[]){ //return number of things in arr matching target
     int occurrences=0; //initialize accumulator
     for(int i=0; i<size; i++){
         if(arr[i]==target){ //check target
@@ -21,7 +21,7 @@ unsigned int find_all_matches(int arr[], int size, int target, int results[]){
     
 }
 
-unsigned int sum_positives(int arr[], int size){
+unsigned int sum_positives(int arr[], int size){ //returns sum of all positive numbers in arr
     int val=0; //init incrementor
     for(int i=0; i<size; i++){
         if(arr[i]>0){ //only check positive numbers
@@ -31,7 +31,7 @@ unsigned int sum_positives(int arr[], int size){
     return val;
 }
 
-bool isPrime(unsigned int num){ //isPrime Helper function is so cool
+bool isPrime(unsigned int num){ //returns whether or not a number is prime
     if(num==1 || num==0){
         return false;
     }
@@ -43,7 +43,7 @@ bool isPrime(unsigned int num){ //isPrime Helper function is so cool
     return true;
 }
 
-bool contains_prime(unsigned int arr[], int size){
+bool contains_prime(unsigned int arr[], int size){ //returns whether or not arr has a prime number
     for(int i=0; i<size; i++){ //run through each number in array
         if(isPrime(arr[i])){ //check if it's prime
             return true;
@@ -54,7 +54,7 @@ bool contains_prime(unsigned int arr[], int size){
 
 
 
-bool is_reverse_sorted(int arr[], int size){
+bool is_reverse_sorted(int arr[], int size){//returns whether or not list is in descending order
     if(arr==NULL){
         return true;
     }
@@ -68,7 +68,7 @@ bool is_reverse_sorted(int arr[], int size){
     return true; //passed all the descending tests
 }
 
-int find_max(int arr[], int size){
+int find_max(int arr[], int size){//returns max value in arr
     if(arr==NULL){
         return 0;
     }
@@ -85,7 +85,7 @@ int find_max(int arr[], int size){
     return 0;
 }
 
-int strlenm(char arr[], int max_length){
+int strlenm(char arr[], int max_length){ //returns length of str, -1 if it's over max length
     int length=0; //init accumulator
     while(length<=max_length){
         if(arr[length]=='\0'){ //end if hit terminator
@@ -102,7 +102,7 @@ int strlenm(char arr[], int max_length){
     return -1; //max length restriction exceeded
 }
 
-bool checkIfSeperatorToken(char target){
+bool checkIfSeperatorToken(char target){ //checks if a character is considered a seperator token
     char seperatorTokens[4]={' ', '\t', '\n', '-'}; //the seperator tokens
     for(int i=0; i<4; i++){
         if(target==seperatorTokens[i]){ //checks if the target is one
@@ -112,7 +112,7 @@ bool checkIfSeperatorToken(char target){
     return false;
 }
 
-unsigned int strcnt(char arr[]){
+unsigned int strcnt(char arr[]){ //counts the number of words in a string (seperated by seperator tokens)
     int words=0; //init accumulator
     int currentIndex=0;
     bool onSpace=true;
@@ -132,7 +132,7 @@ unsigned int strcnt(char arr[]){
     
 }
 
-int strfind(char arr[], char target){ 
+int strfind(char arr[], char target){ //find target char in array, return index where we found it
     int currentIndex=0;
     while(arr[currentIndex]!='\0'){ //end on terminator
         if(arr[currentIndex]==target){
