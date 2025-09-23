@@ -35,7 +35,7 @@ bool isPrime(unsigned int num){ //isPrime Helper function is so cool
     if(num==1){
         return false;
     }
-    for(int i=0; i<num/2; i++){ //only need to check first half because minimum quotient is 2
+    for(int i=2; i<num/2; i++){ //only need to check first half because minimum quotient is 2
         if(num%i==0){ //check if divides
             return false;
         }
