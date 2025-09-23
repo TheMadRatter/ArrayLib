@@ -8,15 +8,15 @@ Please read the comments in arraylib.h before you start working on this file.
 */
 
 unsigned int find_all_matches(int arr[], int size, int target, int results[]){
-    int occurrences=0;
+    int occurrences=0; //initialize accumulator
     for(int i=0; i<size; i++){
-        if(arr[i]==target){
-            results[occurrences]=i;
-            occurrences++;
+        if(arr[i]==target){ //check target
+            results[occurrences]=i; //add index to array
+            occurrences++; //increment accumulator
         }
     }
 
-    return occurrences;
+    return occurrences; 
 
     
 }
@@ -32,8 +32,21 @@ unsigned int sum_positives(int arr[], int size){
 }
 
 bool contains_prime(unsigned int arr[], int size){
-    // TODO: implement this function
+    for(int i=0; i<size; i++){ //run through each number in array
+        if(isPrime(arr[i])){ //check if it's prime
+            return true;
+        }
+    }
     return false;
+}
+
+bool isPrime(unsigned int num){ //isPrime Helper function is so cool
+    for(int i=0; i<num/2; i++){ //only need to check first half because minimum quotient is 2
+        if(num%2==0){ //check if divides
+            return false;
+        }
+    }
+    return true;
 }
 
 bool is_reverse_sorted(int arr[], int size){
