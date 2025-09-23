@@ -140,6 +140,9 @@ int strfind(char arr[], char target){
         }
         currentIndex++;
     }
+    if(target=='\0'){ //fixing this one insane edge case. Who would do such a thing.
+        return currentIndex;
+    }
     return -1; //if it wasn't there, return -1
 }
 
