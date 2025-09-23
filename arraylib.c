@@ -133,7 +133,13 @@ unsigned int strcnt(char arr[]){
 }
 
 int strfind(char arr[], char target){ 
-    // TODO: implement this function
-    return 0;
+    int currentIndex=0;
+    while(arr[currentIndex]!='\0'){ //end on terminator
+        if(arr[currentIndex]==target){
+            return currentIndex; //end if hit the target
+        }
+        currentIndex++;
+    }
+    return -1; //if it wasn't there, return -1
 }
 
