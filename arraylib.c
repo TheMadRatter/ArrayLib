@@ -126,6 +126,7 @@ unsigned int strcnt(char arr[]){
             }
             onSpace=false;
         }
+        currentIndex++;
     }
     return words;
     
