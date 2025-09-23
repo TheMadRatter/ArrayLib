@@ -8,7 +8,16 @@ Please read the comments in arraylib.h before you start working on this file.
 */
 
 unsigned int find_all_matches(int arr[], int size, int target, int results[]){
-    // TODO: implement this function
+    int occurrences=0;
+    for(int i=0; i<size; i++){
+        if(arr[i]==target){
+            results[occurrences]=i;
+            occurrences++;
+        }
+    }
+
+    return occurrences;
+
     
 }
 
