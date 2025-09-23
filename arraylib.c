@@ -87,7 +87,16 @@ int find_max(int arr[], int size){
 
 int strlenm(char arr[], int max_length){
     // TODO: implement this function
-    return 0;
+    int length=0; //init accumulator
+    for(int i=0; i<max_length; i++){
+        if(arr[i]!='\0'){ //accumulate if valid character
+            length+=1;
+        }
+    }
+    if(length>max_length){ //check edge case
+        return -1;
+    }
+    return length;
 }
 
 unsigned int strcnt(char arr[]){
