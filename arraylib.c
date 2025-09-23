@@ -55,6 +55,9 @@ bool contains_prime(unsigned int arr[], int size){
 
 
 bool is_reverse_sorted(int arr[], int size){
+    if(arr==NULL){
+        return true;
+    }
     int lastValue=arr[0]; //initialize the first checker
     for(int i=0; i<size; i++){
         if(arr[i]>lastValue){ //check if the current two are descending
