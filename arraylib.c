@@ -89,7 +89,7 @@ int strlenm(char arr[], int max_length){
     // TODO: implement this function
     int length=0; //init accumulator
     while(length<max_length){
-        if(arr[i]=='\0'){ //end if hit terminator
+        if(arr[length]=='\0'){ //end if hit terminator
             if(length<=max_length){ //check for max_length restriction
                 return length;
             }
