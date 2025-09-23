@@ -103,7 +103,7 @@ int strlenm(char arr[], int max_length){
 }
 
 bool checkIfSeperatorToken(char target){
-    char seperatorTokens[4]={' ', '\t', '\n', '-'} //the seperator tokens
+    char seperatorTokens[4]={' ', '\t', '\n', '-'}; //the seperator tokens
     for(int i=0; i<4; i++){
         if(target==seperatorTokens[i]){ //checks if the target is one
             return true;
