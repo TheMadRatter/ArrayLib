@@ -86,7 +86,6 @@ int find_max(int arr[], int size){
 }
 
 int strlenm(char arr[], int max_length){
-    // TODO: implement this function
     int length=0; //init accumulator
     while(length<=max_length){
         if(arr[length]=='\0'){ //end if hit terminator
@@ -103,9 +102,33 @@ int strlenm(char arr[], int max_length){
     return -1; //max length restriction exceeded
 }
 
+bool checkIfSeperatorToken(char target){
+    char[4] seperatorTokens=[' ', '\t', '\n', '-'] //the seperator tokens
+    for(int i=0; i<4; i++){
+        if(target==seperatorTokens[i]){ //checks if the target is one
+            return true;
+        }
+    }
+    return false;
+}
+
 unsigned int strcnt(char arr[]){
-    // TODO: implement this function
-    return 0;
+    int words=0; //init accumulator
+    int currentIndex=0;
+    bool onSpace=true;
+    while(arr[currentIndex]!='\0'){ //end if hit terminator
+        if(checkIfSeperatorToken(arr[currentIndex])){ //if the current index is a seperator token
+            onSpace=true; //then the current character is a seperator
+        }
+        else{
+            if(onSpace){
+                words+=1; //if it's not, then we have a new word if we were previously on a space
+            }
+            onSpace=false;
+        }
+    }
+    return words;
+    
 }
 
 int strfind(char arr[], char target){ 
