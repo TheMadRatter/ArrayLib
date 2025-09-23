@@ -31,6 +31,15 @@ unsigned int sum_positives(int arr[], int size){
     return val;
 }
 
+bool isPrime(unsigned int num){ //isPrime Helper function is so cool
+    for(int i=0; i<num/2; i++){ //only need to check first half because minimum quotient is 2
+        if(num%2==0){ //check if divides
+            return false;
+        }
+    }
+    return true;
+}
+
 bool contains_prime(unsigned int arr[], int size){
     for(int i=0; i<size; i++){ //run through each number in array
         if(isPrime(arr[i])){ //check if it's prime
@@ -40,14 +49,7 @@ bool contains_prime(unsigned int arr[], int size){
     return false;
 }
 
-bool isPrime(unsigned int num){ //isPrime Helper function is so cool
-    for(int i=0; i<num/2; i++){ //only need to check first half because minimum quotient is 2
-        if(num%2==0){ //check if divides
-            return false;
-        }
-    }
-    return true;
-}
+
 
 bool is_reverse_sorted(int arr[], int size){
     // TODO: implement this function
