@@ -32,6 +32,9 @@ unsigned int sum_positives(int arr[], int size){
 }
 
 bool isPrime(unsigned int num){ //isPrime Helper function is so cool
+    if(num==1){
+        return false;
+    }
     for(int i=0; i<num/2; i++){ //only need to check first half because minimum quotient is 2
         if(num%2==0){ //check if divides
             return false;
