@@ -69,7 +69,19 @@ bool is_reverse_sorted(int arr[], int size){
 }
 
 int find_max(int arr[], int size){
-    // TODO: implement this function
+    if(arr==NULL){
+        return 0;
+    }
+    int maxValue=arr[0]; //initialize the first checker
+    for(int i=0; i<size; i++){
+        if(arr[i]>maxValue){ //if a number is bigger than the max value, return that one instead
+            maxValue=arr[i];
+        }
+    }
+
+    return maxValue;
+
+
     return 0;
 }
 
